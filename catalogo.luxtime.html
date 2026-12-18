@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUX TIME — Catálogo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --fondo-marino: #15243b;
+            --fondo-marino-2: #1c304e;
+            --superficie-marino: #203657;
+            --borde-marino: #33507a;
+            --tarjeta-crema: #ece2cc;
+            --tarjeta-crema-2: #e1d4b8;
+            --crema-suave: #f5eee0;
+            --borde-crema: #cbb892;
+            --texto-claro: #f7f4ec;
+            --texto-suave: #d8ccb4;
+            --texto-oscuro: #152236;
+            --dorado-fino: #d4af5a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at top, rgba(212, 175, 90, 0.08), transparent 48%),
+                var(--fondo-marino);
+            color: var(--texto-claro);
+            font-family: "Plus Jakarta Sans", sans-serif;
+            min-height: 100vh;
+            padding-bottom: 3.5rem;
+        }
+
+        .barra-superior {
+            background: #101c2e;
+            color: var(--tarjeta-crema);
+            text-align: center;
+            padding: 0.55rem 1rem;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            border-bottom: 1px solid rgba(212, 175, 90, 0.35);
+        }
+
+        .encabezado {
+            text-align: center;
+            padding: 1.85rem 1rem 1.45rem;
+            background: linear-gradient(180deg, var(--fondo-marino-2) 0%, var(--fondo-marino) 100%);
+            border-bottom: 1px solid var(--borde-crema);
+        }
+
+        .sello-superior {
+            display: inline-block;
+            font-size: 0.66rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--dorado-fino);
+            margin-bottom: 0.35rem;
+        }
+
+        .marca {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            color: var(--tarjeta-crema);
+            line-height: 1;
+        }
+
+        .divisor-elegante {
+            width: 68px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--dorado-fino), transparent);
+            margin: 0.7rem auto 0.55rem;
+        }
+
+        .subtitulo {
+            font-size: 0.84rem;
+            color: var(--texto-suave);
+            letter-spacing: 0.2px;
+        }
+
+        .controles {
+            max-width: 1140px;
+            margin: 1.25rem auto 1rem;
+            padding: 0 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .buscador {
+            width: 100%;
+            padding: 0.85rem 1.05rem;
+            border-radius: 10px;
+            border: 1px solid var(--borde-crema);
+            background: var(--crema-suave);
+            color: var(--texto-oscuro);
+            font-size: 0.94rem;
+            font-weight: 600;
+            outline: none;
+            box-shadow: inset 0 1px 2px rgba(21, 34, 54, 0.06);
+        }
+
+        .buscador::placeholder {
+            color: #5d5547;
+        }
+
+        .buscador:focus {
+            border-color: var(--dorado-fino);
+            box-shadow: 0 0 0 3px rgba(236, 226, 204, 0.22);
+        }
+
+        .fila-filtros {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .filtros {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding-bottom: 0.2rem;
+            flex: 1;
+        }
+
+        .btn-filtro {
+            padding: 0.52rem 0.95rem;
+            border-radius: 999px;
+            border: 1px solid var(--borde-crema);
+            background: var(--superficie-marino);
+            color: var(--tarjeta-crema);
+            font-size: 0.79rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        .btn-filtro.activo {
+            background: var(--tarjeta-crema);
+            color: var(--texto-oscuro);
+            border-color: var(--tarjeta-crema);
+        }
+
+        .contador-items {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--texto-suave);
+            white-space: nowrap;
+        }
+
+        .grid {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.25rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .tarjeta {
+            text-decoration: none;
+            background: var(--tarjeta-crema);
+            color: var(--texto-oscuro);
+            border: 1px solid var(--borde-crema);
+            border-top: 3px solid var(--dorado-fino);
+            border-radius: 12px;
+            padding: 0.72rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 6px 16px rgba(10, 18, 30, 0.22);
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(10, 18, 30, 0.32);
+        }
+
+        .foto-caja {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--tarjeta-crema-2);
+            border: 1px solid var(--borde-crema);
+        }
+
+        .foto-caja img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .badge-cat {
+            margin-top: 0.65rem;
+            background: var(--crema-suave);
+            border: 1px solid var(--borde-crema);
+            border-radius: 999px;
+            padding: 0.2rem 0.6rem;
+            align-self: center;
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--texto-oscuro);
+        }
+
+        .nombre {
+            margin-top: 0.32rem;
+            font-family: "Cormorant Garamond", serif;
+            font-size: 1.12rem;
+            font-weight: 700;
+            line-height: 1.15;
+            text-align: center;
+            color: var(--texto-oscuro);
+        }
+
+        .precio {
+            margin-top: 0.32rem;
+            font-size: 0.9rem;
+            font-weight: 800;
+            text-align: center;
+            color: var(--texto-oscuro);
+        }
+
+        .pill-accion {
+            margin-top: 0.6rem;
+            align-self: center;
+            background: var(--fondo-marino);
+            color: var(--tarjeta-crema);
+            border: 1px solid var(--borde-crema);
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            padding: 0.36rem 0.85rem;
+            border-radius: 999px;
+            text-decoration: none;
+        }
+
+        .estado-vacio {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 2.2rem 1rem;
+            background: var(--tarjeta-crema);
+            border: 1px solid var(--borde-crema);
+            border-radius: 12px;
+            color: var(--texto-oscuro);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="barra-superior" id="barraEnvio"></div>
+
+    <header class="encabezado">
+        <span class="sello-superior">Selección Exclusiva</span>
+        <h1 class="marca" id="nombreMarca"></h1>
+        <div class="divisor-elegante"></div>
+        <p class="subtitulo" id="subtituloMarca"></p>
+    </header>
+
+    <section class="controles">
+        <input type="text" id="buscador" class="buscador" placeholder="Buscar relojes, bandoleros, zapatos, billeteras, tarjeteros...">
+        <div class="fila-filtros">
+            <div class="filtros" id="zonaFiltros"></div>
+            <span class="contador-items" id="contadorItems"></span>
+        </div>
+    </section>
+
+    <main class="grid" id="gridCatalogo"></main>
+
+    <script>
+        const CONFIG = {
+            nombreMarca: "LUX Time",
+            barraEnvio: "¡DELIVERY EN TODO BARQUISIMETO Y ENVIOS NACIONALES!!",
+            subtitulo: "Catálogo oficial · Relojería, accesorios y prendas",
+            whatsapp: "584225008950",
+            mostrarPrecios: true,
+            categorias: [
+                "Todos",
+                "Relojería",
+                "Bandoleros",
+                "Zapatos",
+                "Billeteras",
+                "Porta pasaporte",
+                "Tarjeteros",
+                "Monederos"
+            ]
+        };
+
+        function crearItem(nombre, categoria, precio, urls) {
+            return {
+                nombre: nombre,
+                categoria: categoria,
+                precio: precio,
+                imagenes: urls.map(function(url, i) {
+                    return { label: "Foto " + (i + 1), url: url };
+                })
+            };
+        }
+
+        const PRODUCTOS = [
+            // Relojería
+            crearItem("Rolex Oyster Perpetual Cosmograph Daytona", "Relojería", "Bs.S 80,00", ["https://i.ibb.co/FbCntkzM/IMG-6256.jpg"]),
+            crearItem("Rolex Oyster Perpetual Cosmograph Daytona (Bicolor)", "Relojería", "Bs.S 80,00", ["https://i.ibb.co/zWGp2DfJ/IMG-6257.jpg"]),
+            crearItem("Rolex Submariner Date", "Relojería", "Bs.S 80,00", ["https://i.ibb.co/gZZgpFNP/IMG-6258.jpg"]),
+            crearItem("Rolex Oyster Perpetual Datejust", "Relojería", "Bs.S 80,00", ["https://i.ibb.co/rKrqCBBy/IMG-6259.jpg"]),
+            crearItem("Vacheron Constantin Traditionnelle", "Relojería", "Bs.S 80,00", ["https://i.ibb.co/39Ttfj9z/IMG-6260.jpg"]),
+            crearItem("Patek Philippe Complications / Grand Complications", "Relojería", "Bs.S 80,00", ["https://i.ibb.co/4ZZvdqLv/IMG-6261.jpg"]),
+            crearItem("Patek Philippe Nautilus", "Relojería", "Bs.S 80,00", ["https://i.ibb.co/7x7zhrTG/IMG-6262.jpg"]),
+            crearItem("Big Bang Sang Bleu / Unico", "Relojería", "Bs.S 80,00", ["https://i.ibb.co/678ngr8p/IMG-6263.jpg"]),
+            crearItem("Hublot Big Bang Sang Bleu", "Relojería", "Bs.S 80,00", ["https://i.ibb.co/0ybgGGjM/IMG-6264.jpg"]),
+            crearItem("Cartier Ballon Bleu Cronógrafo (Acero)", "Relojería", "Bs.S 80,00", ["https://i.ibb.co/YT1Q5fBJ/IMG-6265.jpg"]),
+            crearItem("Cartier Ballon Bleu Cronógrafo (Dorado)", "Relojería", "Bs.S 80,00", ["https://i.ibb.co/VYgjqgbW/IMG-6266.jpg"]),
+            crearItem("Audemars Piguet Royal Oak Cronógrafo", "Relojería", "Bs.S 80,00", ["https://i.ibb.co/FbgnR5rB/IMG-6267.jpg"]),
+            crearItem("Rolex Oyster Perpetual Datejust De Dama", "Relojería", "Bs.S 80,00", ["https://i.ibb.co/kVXC3nxY/IMG-6269.jpg"]),
+            crearItem("AP x Swatch Royal Oak / Royal Pop", "Relojería", "Bs.S 75,00", ["https://i.ibb.co/rGyJw43C/IMG-6268.jpg"]),
+            crearItem("Omega Constellation de Dama", "Relojería", "Bs.S 80,00", ["https://i.ibb.co/CKywG3D3/IMG-6270.jpg"]),
+            crearItem("Omega Seamaster Planet Ocean 600M Co-Axial Master Chrono", "Relojería", "Bs.S 80,00", ["https://i.ibb.co/0js8s20C/IMG-6272.jpg"]),
+            crearItem("Omega Constellation Chronometer Automatic (Acero)", "Relojería", "Bs.S 80,00", ["https://i.ibb.co/R4zQfp2j/IMG-6271.jpg"]),
+            crearItem("Rolex Oyster Perpetual Cosmograph Daytona (Negro)", "Relojería", "Bs.S 80,00", ["https://i.ibb.co/tT9YW6rP/IMG-6275.jpg"]),
+            crearItem("Omega Constellation Chronometer Automatic (Bicolor)", "Relojería", "Bs.S 80,00", ["https://i.ibb.co/Mk25Wmvt/IMG-6273.jpg"]),
+            crearItem("Omega De Ville Tourbillon", "Relojería", "Bs.S 80,00", ["https://i.ibb.co/Kvz7RBg/IMG-6274.jpg"]),
+            crearItem("Rolex Oyster Perpetual Land-Dweller (Negro)", "Relojería", "Bs.S 80,00", ["https://i.ibb.co/GQdd9xsV/IMG-6278.jpg"]),
+            crearItem("Rolex Oyster Perpetual Land-Dweller (Azul)", "Relojería", "Bs.S 80,00", ["https://i.ibb.co/r2P2KbHf/IMG-6277.jpg"]),
+            crearItem("Rolex Oyster Perpetual Datejust (Oscuro)", "Relojería", "Bs.S 80,00", ["https://i.ibb.co/TD3cpNct/IMG-6276.jpg"]),
+            crearItem("Rolex Submariner Date bicolor (Azul)", "Relojería", "Bs.S 80,00", ["https://i.ibb.co/HfBZ5x0V/IMG-6279.jpg"]),
+            crearItem("Rolex Cosmograph Daytona de 40 mm (Correa negra)", "Relojería", "Bs.S 80,00", ["https://i.ibb.co/Hf3ryHqN/IMG-6281.jpg"]),
+            crearItem("Rolex Cosmograph Daytona de 40 mm (Blanco)", "Relojería", "Bs.S 80,00", ["https://i.ibb.co/sdvPzJnT/IMG-6280.jpg"]),
+            crearItem("Rolex Submariner Date bicolor (Negro)", "Relojería", "Bs.S 80,00", ["https://i.ibb.co/zTwSsgLg/IMG-6283.jpg"]),
+
+            // Bandoleros
+            crearItem("Tommy Hilfiger (modelo 1) variedad de colores", "Bandoleros", "Bs.S 55,00", ["https://i.ibb.co/V7jjQNs/IMG-6286.jpg"]),
+            crearItem("Tommy Hilfiger (modelo 3)", "Bandoleros", "Bs.S 55,00", ["https://i.ibb.co/QjMTppwV/IMG-6287.jpg"]),
+            crearItem("Tommy Hilfiger (modelo 5)", "Bandoleros", "Bs.S 55,00", ["https://i.ibb.co/wZnCvDyK/IMG-6288.jpg", "https://i.ibb.co/vtjgtRr/IMG-6294.jpg"]),
+            crearItem("Tommy Hilfiger (modelo 4)", "Bandoleros", "Bs.S 55,00", ["https://i.ibb.co/N2ZmvhBK/IMG-6289.jpg", "https://i.ibb.co/MySpHxry/IMG-6295.jpg"]),
+            crearItem("Prada", "Bandoleros", "Bs.S 55,00", ["https://i.ibb.co/FkVFSMrp/IMG-6290.jpg"]),
+            crearItem("Coach (modelo 3)", "Bandoleros", "Bs.S 55,00", ["https://i.ibb.co/4wwtnhSX/IMG-6291.jpg"]),
+            crearItem("Tommy Hilfiger (modelo 6)", "Bandoleros", "Bs.S 55,00", ["https://i.ibb.co/5gn3qR57/IMG-6293.jpg"]),
+            crearItem("Coach (modelo 2)", "Bandoleros", "Bs.S 55,00", ["https://i.ibb.co/C36b7Dc7/IMG-6292.jpg"]),
+
+            // Zapatos
+            crearItem("Nike retro 1 low (Negro)", "Zapatos", "Bs.S 45,00", ["https://i.ibb.co/4gTx2rfn/IMG-6302.jpg"]),
+            crearItem("Puma Suede (Rojo)", "Zapatos", "Bs.S 45,00", ["https://i.ibb.co/Lh14C047/IMG-6303.jpg"]),
+            crearItem("Nike shock (Blanco)", "Zapatos", "Bs.S 65,00", ["https://i.ibb.co/TBmqLFnz/IMG-6315.jpg"]),
+            crearItem("Dior b23 high top (Negro)", "Zapatos", "Bs.S 65,00", ["https://i.ibb.co/LDLGL6X7/IMG-6316.jpg"]),
+            crearItem("Nike Air forcé one (Blanco)", "Zapatos", "Bs.S 45,00", ["https://i.ibb.co/ccSnvxXY/IMG-6312.jpg"]),
+            crearItem("Ouncloud runnig (Rosado)", "Zapatos", "Bs.S 65,00", ["https://i.ibb.co/21zb45Mf/IMG-6314.jpg"]),
+            crearItem("Ouncloud runnig (Crema / Blanco)", "Zapatos", "Bs.S 65,00", ["https://i.ibb.co/3ywtHhdT/IMG-6313.jpg"]),
+            crearItem("Nike Air Jordan 1 Retro High OG (Negro / Rojo)", "Zapatos", "Bs.S 65,00", ["https://i.ibb.co/vCyShzby/IMG-6310.jpg"]),
+            crearItem("Nike retro 1 low paris", "Zapatos", "Bs.S 45,00", ["https://i.ibb.co/SDwfw4CP/IMG-6311.jpg"]),
+            crearItem("Air Jordan 1 Retro High OG \"Mindfulness\"", "Zapatos", "Bs.S 65,00", ["https://i.ibb.co/Xkxwj1f9/IMG-6309.jpg"]),
+            crearItem("Amiri Skel Top Low / Court Low", "Zapatos", "Bs.S 70,00", ["https://i.ibb.co/Cpq6SRfn/IMG-6308.jpg"]),
+            crearItem("Armani Exchange (A|X) (Negro / Línea lateral)", "Zapatos", "Bs.S 50,00", ["https://i.ibb.co/RTvMRw2k/IMG-6306.jpg"]),
+            crearItem("Armani Exchange (A|X) (Logo A|X)", "Zapatos", "Bs.S 50,00", ["https://i.ibb.co/mVgZRzmW/IMG-6307.jpg"]),
+            crearItem("Valentino garvani (Blanco)", "Zapatos", "Bs.S 50,00", ["https://i.ibb.co/ZpYGbts0/IMG-6305.jpg"]),
+            crearItem("Coach Negro", "Zapatos", "Bs.S 50,00", ["https://i.ibb.co/G46Yx74X/IMG-6301.jpg"]),
+            crearItem("Valentino garvani negro", "Zapatos", "Bs.S 50,00", ["https://i.ibb.co/Wv32HMW7/IMG-6304.jpg"]),
+
+            // Billeteras
+            crearItem("Hugo Boss", "Billeteras", "Bs.S 35,00", ["https://i.ibb.co/gFt6pXZ3/IMG-6255.jpg"]),
+            crearItem("Tommy Hilfiger (modelo 3)", "Billeteras", "Bs.S 35,00", ["https://i.ibb.co/YTyP7Fwd/IMG-6321.jpg"]),
+            crearItem("Tommy Hilfiger (modelo 2)", "Billeteras", "Bs.S 35,00", ["https://i.ibb.co/99CMj4Dc/IMG-6322.jpg"]),
+            crearItem("Ferrari (modelo 1)", "Billeteras", "Bs.S 35,00", ["https://i.ibb.co/Nd0XnH6F/IMG-6323.jpg"]),
+            crearItem("Ferrari (modelo 2)", "Billeteras", "Bs.S 35,00", ["https://i.ibb.co/WW3k6Nwb/IMG-6324.jpg"]),
+            crearItem("Coach", "Billeteras", "Bs.S 35,00", ["https://i.ibb.co/VY5NSWN1/IMG-6325.jpg"]),
+            crearItem("Porsche", "Billeteras", "Bs.S 35,00", ["https://i.ibb.co/1fzSFsG4/IMG-6326.jpg"]),
+            crearItem("Rolex", "Billeteras", "Bs.S 35,00", ["https://i.ibb.co/CpBFQJ93/IMG-6327.jpg"]),
+            crearItem("Prada", "Billeteras", "Bs.S 35,00", ["https://i.ibb.co/j9wj5wgX/IMG-6328.jpg"]),
+            crearItem("Tommy Hilfiger (modelo 1)", "Billeteras", "Bs.S 35,00", ["https://i.ibb.co/Kx1Dw0NJ/IMG-6331.jpg"]),
+            crearItem("Billetera larga Lacoste (negra-azul)", "Billeteras", "Bs.S 45,00", [
+                "https://i.ibb.co/BVDYy20k/IMG-6319.jpg",
+                "https://i.ibb.co/TBbfzrHG/IMG-6350.jpg"
+            ]),
+
+            // Porta pasaporte
+            crearItem("Porta pasaporte Ferragamo", "Porta pasaporte", "Bs.S 35,00", ["https://i.ibb.co/FLHMm6MV/IMG-6298.jpg"]),
+            crearItem("Porta pasaporte Calvin klein", "Porta pasaporte", "Bs.S 35,00", [
+                "https://i.ibb.co/0Vv3KHv4/IMG-6299.jpg",
+                "https://i.ibb.co/SwnpPcXp/IMG-6352.jpg"
+            ]),
+
+            // Tarjeteros
+            crearItem("Tarjeteros Rolex (variedad de colores)", "Tarjeteros", "Bs.S 35,00", [
+                "https://i.ibb.co/4RrRYfKC/IMG-6336.jpg",
+                "https://i.ibb.co/RJkH3Y2/IMG-6358.jpg",
+                "https://i.ibb.co/0ptkWg12/IMG-6359.jpg"
+            ]),
+            crearItem("Tarjeteros Calvin klein (variedad de colores)", "Tarjeteros", "Bs.S 35,00", [
+                "https://i.ibb.co/b546PbsL/IMG-6335.jpg",
+                "https://i.ibb.co/RkHnzh8X/IMG-6357.jpg"
+            ]),
+            crearItem("Tarjetero Prada", "Tarjeteros", "Bs.S 35,00", ["https://i.ibb.co/xqyTx7HM/IMG-6339.jpg"]),
+            crearItem("Tarjetero Fendi", "Tarjeteros", "Bs.S 35,00", ["https://i.ibb.co/Ld3QqQQM/IMG-6337.jpg"]),
+            crearItem("Tarjetero Hermes", "Tarjeteros", "Bs.S 35,00", ["https://i.ibb.co/n8kz2f5v/IMG-6340.jpg"]),
+            crearItem("Tarjetero Mont blanc", "Tarjeteros", "Bs.S 35,00", ["https://i.ibb.co/ycKn54Js/IMG-6341.jpg"]),
+
+            // Monederos
+            crearItem("Monedero Coach (Negro)", "Monederos", "Bs.S 35,00", ["https://i.ibb.co/hFswQdMt/IMG-6333.jpg"]),
+            crearItem("Monedero Coach (Vinotinto / Marrón)", "Monederos", "Bs.S 35,00", ["https://i.ibb.co/W4fF1M0w/IMG-6354.jpg"]),
+            crearItem("Monedero Coach (Beige / Marrón)", "Monederos", "Bs.S 35,00", ["https://i.ibb.co/jP7N2vjW/IMG-6355.jpg"]),
+            crearItem("Monedero Coach (Crema / Marrón)", "Monederos", "Bs.S 35,00", ["https://i.ibb.co/7Nkfhk5C/IMG-6356.jpg"])
+        ];
+
+        function congelarProfundo(obj) {
+            if (!obj || typeof obj !== "object") return obj;
+            Object.freeze(obj);
+            Object.keys(obj).forEach(function(key) {
+                congelarProfundo(obj[key]);
+            });
+            return obj;
+        }
+
+        function construirUrlWa(prod, fotoUrl) {
+            const urlFinal = fotoUrl || ((prod.imagenes && prod.imagenes[0] && prod.imagenes[0].url) || "");
+            const msg = "Hola " + CONFIG.nombreMarca + ", quiero comprar: " + (prod.nombre || "") +
+                ((CONFIG.mostrarPrecios && prod.precio) ? " [" + prod.precio + "]" : "") +
+                (urlFinal ? ". Foto: " + urlFinal : "");
+            return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
+        }
+
+        document.title = CONFIG.nombreMarca + " — Catálogo";
+        document.getElementById("barraEnvio").textContent = CONFIG.barraEnvio;
+        document.getElementById("nombreMarca").textContent = CONFIG.nombreMarca;
+        document.getElementById("subtituloMarca").textContent = CONFIG.subtitulo;
+
+        let categoriaActiva = "Todos";
+        const zonaFiltros = document.getElementById("zonaFiltros");
+        const contadorItems = document.getElementById("contadorItems");
+        const grid = document.getElementById("gridCatalogo");
+        const buscador = document.getElementById("buscador");
+
+        function renderFiltros() {
+            zonaFiltros.innerHTML = "";
+            CONFIG.categorias.forEach(function(cat) {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "btn-filtro" + (cat === categoriaActiva ? " activo" : "");
+                btn.textContent = cat;
+                btn.addEventListener("click", function() {
+                    categoriaActiva = cat;
+                    renderFiltros();
+                    renderProductos();
+                });
+                zonaFiltros.appendChild(btn);
+            });
+        }
+
+        function renderProductos() {
+            const termino = buscador.value.toLowerCase().trim();
+            grid.innerHTML = "";
+            let visibles = 0;
+
+            PRODUCTOS.forEach(function(prod) {
+                const coincideCat = categoriaActiva === "Todos" || prod.categoria === categoriaActiva;
+                const coincideTexto = !termino ||
+                    (prod.nombre && prod.nombre.toLowerCase().includes(termino)) ||
+                    (prod.categoria && prod.categoria.toLowerCase().includes(termino));
+
+                if (!coincideCat || !coincideTexto) return;
+
+                visibles++;
+                const fotos = prod.imagenes || [];
+                const fotoInicial = (fotos[0] && fotos[0].url) || "";
+
+                const card = document.createElement("article");
+                card.className = "tarjeta";
+
+                const fotoCaja = document.createElement("div");
+                fotoCaja.className = "foto-caja";
+
+                const img = document.createElement("img");
+                img.src = fotoInicial;
+                img.alt = prod.nombre || "";
+                fotoCaja.appendChild(img);
+
+                const pill = document.createElement("a");
+                pill.className = "pill-accion";
+                pill.target = "_blank";
+                pill.rel = "noopener noreferrer";
+                pill.textContent = "Compra aquí";
+                pill.href = construirUrlWa(prod, fotoInicial);
+
+                const catEl = document.createElement("div");
+                catEl.className = "badge-cat";
+                catEl.textContent = prod.categoria || "";
+
+                const nomEl = document.createElement("h2");
+                nomEl.className = "nombre";
+                nomEl.textContent = prod.nombre || "";
+
+                card.appendChild(fotoCaja);
+                card.appendChild(catEl);
+                card.appendChild(nomEl);
+
+                if (CONFIG.mostrarPrecios && prod.precio) {
+                    const prEl = document.createElement("div");
+                    prEl.className = "precio";
+                    prEl.textContent = prod.precio;
+                    card.appendChild(prEl);
+                }
+
+                card.appendChild(pill);
+                grid.appendChild(card);
+            });
+
+            contadorItems.textContent = visibles === 1 ? "1 producto" : visibles + " productos";
+
+            if (visibles === 0) {
+                const vacio = document.createElement("div");
+                vacio.className = "estado-vacio";
+                vacio.textContent = "No hay productos que coincidan con el filtro o búsqueda.";
+                grid.appendChild(vacio);
+            }
+        }
+
+        buscador.addEventListener("input", renderProductos);
+
+        congelarProfundo(CONFIG);
+        congelarProfundo(PRODUCTOS);
+        renderFiltros();
+        renderProductos();
+    </script>
+</body>
+</html>
